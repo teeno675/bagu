@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 21st Birthday, Elvie 🌿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --deep-green: #0b2e1f;
+      --forest: #14532d;
+      --leaf: #166534;
+      --moss: #22c55e;
+      --soft-green: #86efac;
+      --cream: #f0fdf4;
+      --gold: #fbbf24;
+      --coral: #fb7185;
+      --text: #ecfdf5;
+      --dark-text: #064e3b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--deep-green);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ========== SURPRISE OVERLAY ========== */
+    #surprise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(160deg, #052e16 0%, #14532d 40%, #166534 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 1.2s ease, visibility 1.2s ease;
+    }
+
+    #surprise-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .overlay-content {
+      text-align: center;
+      z-index: 2;
+      position: relative;
+    }
+
+    .overlay-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--soft-green);
+      text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    .overlay-sub {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    #surprise-btn {
+      background: linear-gradient(135deg, var(--moss), #16a34a);
+      color: white;
+      border: none;
+      padding: 1.1rem 2.8rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.4);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.5px;
+    }
+
+    #surprise-btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 15px 40px rgba(34, 197, 94, 0.55);
+    }
+
+    #surprise-btn:active {
+      transform: translateY(-1px);
+    }
+
+    /* Floating leaves in overlay */
+    .leaf {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      background: var(--moss);
+      border-radius: 0 100% 0 100%;
+      opacity: 0.25;
+      animation: floatLeaf 12s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatLeaf {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.3; }
+      90% { opacity: 0.25; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ========== BALLOONS ========== */
+    .balloon {
+      position: fixed;
+      width: 60px;
+      height: 75px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      z-index: 10000;
+      pointer-events: none;
+      animation: rise 6s ease-in forwards;
+      opacity: 0;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 40px;
+      background: rgba(255,255,255,0.5);
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.1); opacity: 0.7; }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      z-index: 10001;
+      pointer-events: none;
+      animation: confettiFall 4s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Big Happy Birthday text that appears */
+    #big-birthday {
+      position: fixed;
+      inset: 0;
+      z-index: 10002;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    #big-birthday.show {
+      opacity: 1;
+    }
+
+    #big-birthday h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 10vw, 5.5rem);
+      font-weight: 700;
+      color: white;
+      text-align: center;
+      text-shadow: 0 8px 40px rgba(0,0,0,0.5);
+      line-height: 1.15;
+      animation: popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ========== MAIN CONTENT ========== */
+    #main-content {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1.4s ease 0.6s, transform 1.4s ease 0.6s;
+      pointer-events: none;
+    }
+
+    #main-content.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(11, 46, 31, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(134, 239, 172, 0.15);
+      transition: background 0.3s;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--soft-green);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      opacity: 0.85;
+      transition: all 0.25s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--soft-green);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--moss);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero after reveal */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4rem;
+      background: 
+        radial-gradient(ellipse at 20% 50%, rgba(34, 197, 94, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(251, 191, 36, 0.08) 0%, transparent 40%),
+        linear-gradient(180deg, #0b2e1f 0%, #14532d 60%, #0b2e1f 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23166534' fill-opacity='0.12'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px solid rgba(134, 239, 172, 0.3);
+      color: var(--soft-green);
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 8vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ecfdf5 0%, #86efac 50%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 540px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.7;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-hint span {
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ========== SECTIONS ========== */
+    section {
+      padding: 5.5rem 1.5rem;
+      position: relative;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header .emoji {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--soft-green);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-header p {
+      font-size: 1.05rem;
+      opacity: 0.8;
+      max-width: 520px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* Section 1 - Wishes */
+    #wishes {
+      background: linear-gradient(180deg, #0b2e1f 0%, #0f3d28 100%);
+    }
+
+    .wish-book {
+      width: min(900px, 100%);
+      margin: 0 auto;
+      perspective: 1800px;
+    }
+
+    .book-spread {
+      position: relative;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      min-height: 590px;
+      border-radius: 20px;
+      background: #e8dfcb;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+      transform-style: preserve-3d;
+    }
+
+    .book-left-page,
+    .book-right-page {
+      min-width: 0;
+      position: relative;
+      color: #173c2b;
+      background-color: #f7f1e4;
+      background-image: linear-gradient(90deg, rgba(115, 91, 48, 0.06), transparent 16%, transparent 88%, rgba(115, 91, 48, 0.05));
+    }
+
+    .book-left-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      border-radius: 20px 0 0 20px;
+      box-shadow: inset -18px 0 24px -24px rgba(0, 0, 0, 0.7);
+    }
+
+    .book-left-page::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: -1px;
+      width: 2px;
+      background: linear-gradient(90deg, rgba(105, 78, 35, 0.25), rgba(255, 255, 255, 0.65));
+      z-index: 2;
+    }
+
+    .book-emblem {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(20, 83, 45, 0.3);
+      border-radius: 50%;
+      color: #14532d;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+    }
+
+    .book-kicker {
+      margin: 1.6rem 0 0.5rem;
+      color: #63805d;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .book-left-page h3 {
+      margin: 0;
+      color: #17462d;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.08;
+    }
+
+    .book-dedication {
+      max-width: 260px;
+      margin: 1.2rem 0 0;
+      color: #536451;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .book-page-count {
+      margin: 2rem 0 0;
+      color: #71806d;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .book-right-page {
+      overflow: hidden;
+      padding: clamp(1.4rem, 3.5vw, 2.8rem);
+      border-radius: 0 20px 20px 0;
+      box-shadow: inset 18px 0 24px -24px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+    }
+
+    .book-page-current,
+    .book-page-turn {
+      position: absolute;
+      inset: 0;
+      padding: clamp(1.4rem, 3.5vw, 2.8rem);
+      background-color: #fbf8f0;
+      background-image: repeating-linear-gradient(0deg, transparent 0, transparent 31px, rgba(83, 100, 81, 0.08) 32px);
+    }
+
+    .book-page-current {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .book-page-turn {
+      z-index: 2;
+      visibility: hidden;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .book-page-turn.turn-forward {
+      visibility: visible;
+      transform-origin: left center;
+      animation: turnPageForward 850ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    }
+
+    .book-page-turn.turn-backward {
+      visibility: visible;
+      transform-origin: right center;
+      animation: turnPageBackward 850ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    }
+
+    @keyframes turnPageForward {
+      to { transform: rotateY(-180deg); }
+    }
+
+    @keyframes turnPageBackward {
+      to { transform: rotateY(180deg); }
+    }
+
+    .book-page-content {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+    }
+
+    .book-page-label {
+      margin-bottom: 1rem;
+      color: #71806d;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .book-sender {
+      margin: 0 0 1rem;
+      color: #14532d;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+      line-height: 1.2;
+    }
+
+    .book-sender-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .book-sender-row .book-sender {
+      margin: 0;
+    }
+
+    .book-heart-toggle {
+      position: relative;
+      display: grid;
+      flex: 0 0 2.25rem;
+      place-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #2f7d46;
+      cursor: pointer;
+      transition: flex-basis 500ms ease, width 500ms ease, height 500ms ease, background-color 200ms ease;
+    }
+
+    .book-heart-toggle:focus-visible {
+      outline: 2px solid #2f7d46;
+      outline-offset: 3px;
+    }
+
+    .book-heart-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 1.65rem;
+      line-height: 1;
+      transition: opacity 180ms ease, transform 300ms ease;
+    }
+
+    .book-heart-photo {
+      position: absolute;
+      inset: 4px;
+      width: calc(100% - 8px);
+      height: calc(100% - 8px);
+      object-fit: cover;
+      object-position: center;
+      clip-path: polygon(50% 95%, 5% 56%, 1% 44%, 2% 32%, 8% 21%, 18% 15%, 29% 15%, 39% 20%, 50% 31%, 61% 20%, 71% 15%, 82% 15%, 92% 21%, 98% 32%, 99% 44%, 95% 56%);
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity 250ms ease, transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      pointer-events: none;
+    }
+
+    .book-heart-toggle[aria-expanded="true"] {
+      flex-basis: 136px;
+      width: 136px;
+      height: 124px;
+      border-radius: 0;
+      background: #2f7d46;
+      clip-path: polygon(50% 95%, 5% 56%, 1% 44%, 2% 32%, 8% 21%, 18% 15%, 29% 15%, 39% 20%, 50% 31%, 61% 20%, 71% 15%, 82% 15%, 92% 21%, 98% 32%, 99% 44%, 95% 56%);
+    }
+
+    .book-heart-toggle[aria-expanded="true"] .book-heart-icon {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+
+    .book-heart-toggle[aria-expanded="true"] .book-heart-photo {
+      opacity: 1;
+      transform: scale(1);
+      transition-delay: 160ms;
+    }
+
+    .book-heart-hint {
+      margin: 0 0 0.75rem;
+      color: #71806d;
+      font-size: 0.72rem;
+      line-height: 1.4;
+    }
+
+    .book-message {
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 0.45rem;
+      color: #263d2e;
+      cursor: text;
+      overscroll-behavior: contain;
+      scrollbar-color: #9baa8f transparent;
+      scrollbar-width: thin;
+    }
+
+    .book-message p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.75;
+      white-space: pre-line;
+    }
+
+    .book-cover {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 20px;
+      background:
+        radial-gradient(ellipse at 75% 22%, rgba(134, 239, 172, 0.16), transparent 36%),
+        linear-gradient(135deg, #0b2e1f 0%, #14532d 55%, #0b2e1f 100%);
+      box-shadow: inset 0 0 0 10px rgba(251, 191, 36, 0.08), inset 0 0 0 11px rgba(251, 191, 36, 0.28), 12px 18px 32px rgba(0, 0, 0, 0.35);
+      color: #f0fdf4;
+      cursor: pointer;
+      font: inherit;
+      transform-origin: left center;
+      transition: transform 950ms cubic-bezier(0.65, 0, 0.35, 1), box-shadow 250ms ease;
+      backface-visibility: hidden;
+    }
+
+    .book-cover::before,
+    .book-cover::after {
+      content: '';
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border: 1px solid rgba(134, 239, 172, 0.22);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .book-cover::before {
+      top: -110px;
+      right: -70px;
+    }
+
+    .book-cover::after {
+      bottom: -130px;
+      left: -85px;
+      width: 270px;
+      height: 270px;
+    }
+
+    .book-cover:hover {
+      box-shadow: inset 0 0 0 10px rgba(251, 191, 36, 0.08), inset 0 0 0 11px rgba(251, 191, 36, 0.36), 16px 22px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    .book-cover:focus-visible,
+    .book-control:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .cover-kicker {
+      color: #bbd5bd;
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .cover-title {
+      margin: 1rem 0;
+      color: #f0fdf4;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      line-height: 1.05;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .cover-subtitle {
+      color: #d3e6d5;
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+
+    .cover-hint {
+      position: absolute;
+      bottom: 2rem;
+      color: #fbbf24;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .wish-book.is-open .book-cover {
+      z-index: 0;
+      pointer-events: none;
+      transform: rotateY(-180deg);
+    }
+
+    .book-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      height: 0;
+      min-height: 0;
+      margin-top: 0;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: height 250ms ease, margin-top 250ms ease, opacity 250ms ease, transform 250ms ease, visibility 250ms ease;
+    }
+
+    .wish-book.is-open .book-controls {
+      height: 64px;
+      min-height: 64px;
+      margin-top: 1.25rem;
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .book-control {
+      min-width: 116px;
+      padding: 0.7rem 1rem;
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      border-radius: 999px;
+      background: rgba(20, 83, 45, 0.65);
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.85rem;
+      transition: background 180ms ease, border-color 180ms ease, opacity 180ms ease;
+    }
+
+    .book-control:hover:not(:disabled) {
+      border-color: var(--soft-green);
+      background: rgba(22, 101, 52, 0.9);
+    }
+
+    .book-control:disabled {
+      cursor: not-allowed;
+      opacity: 0.4;
+    }
+
+    .book-status {
+      min-width: 82px;
+      color: #c4d9c4;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .book-cover,
+      .album-cover,
+      .book-heart-toggle,
+      .book-heart-icon,
+      .book-heart-photo {
+        transition-duration: 1ms;
+      }
+
+      .book-page-turn.turn-forward,
+      .book-page-turn.turn-backward {
+        animation-duration: 1ms;
+      }
+
+      .album-page-current {
+        transition-duration: 1ms;
+      }
+
+      .album-page-current.fade-in {
+        animation-duration: 1ms;
+      }
+    }
+
+    /* Section 2 - Family */
+    #family {
+      background: linear-gradient(180deg, #0f3d28 0%, #0b2e1f 100%);
+    }
+
+    .family-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .family-header h2 {
+      margin-bottom: 0;
+    }
+
+    .family-collage {
+      position: relative;
+      display: grid;
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: clamp(72px, 8vw, 108px);
+      gap: clamp(0.9rem, 1.8vw, 1.25rem);
+    }
+
+    .family-collage-card {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: 15px;
+    }
+
+    .family-collage-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border: 1px solid rgba(235, 231, 214, 0.42);
+      border-radius: inherit;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+    }
+
+    .family-collage-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image: var(--family-photo-background);
+      background-position: center;
+      background-size: cover;
+      filter: blur(12px) brightness(0.7);
+      transform: scale(1.08);
+    }
+
+    .family-collage-card img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      object-fit: cover;
+      transition: transform 350ms ease, filter 350ms ease;
+    }
+
+    .family-collage-card img.is-landscape {
+      object-fit: contain;
+    }
+
+    .family-collage-card:hover img {
+      transform: scale(1.025);
+      filter: saturate(1.05);
+    }
+
+    .family-vine-definitions {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .family-vine-art {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      z-index: 2;
+      width: clamp(25px, 3.8vw, 40px);
+      height: 100%;
+      color: #eee9d9;
+      opacity: 0.92;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
+      pointer-events: none;
+    }
+
+    .family-vine-left {
+      left: 0;
+    }
+
+    .family-vine-right {
+      right: 0;
+    }
+
+    .family-card-1 {
+      grid-column: 1 / 3;
+      grid-row: 1 / 4;
+    }
+
+    .family-card-2 {
+      grid-column: 3 / 4;
+      grid-row: 1 / 3;
+    }
+
+    .family-card-3 {
+      grid-column: 4 / 5;
+      grid-row: 1 / 4;
+    }
+
+    .family-card-4 {
+      grid-column: 1 / 2;
+      grid-row: 4 / 7;
+    }
+
+    .family-card-5 {
+      grid-column: 2 / 4;
+      grid-row: 4 / 6;
+    }
+
+    .family-card-6 {
+      grid-column: 4 / 5;
+      grid-row: 4 / 7;
+    }
+
+    /* Section 3 - Friends photo album */
+    #friends {
+      padding-bottom: 7rem;
+      background: linear-gradient(180deg, #0b2e1f 0%, #052e16 100%);
+    }
+
+    .photo-album {
+      width: min(940px, 100%);
+      margin: 0 auto;
+      perspective: 1800px;
+    }
+
+    .album-spread {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      height: clamp(360px, 55vw, 560px);
+      padding: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 20px;
+      background: linear-gradient(135deg, #d9c9a7, #f3ead7 48%, #cbb994);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+      transform-style: preserve-3d;
+    }
+
+    .album-page {
+      position: relative;
+      display: grid;
+      min-width: 0;
+      padding: clamp(1rem, 3vw, 2rem);
+      place-items: center;
+      overflow: hidden;
+      border: 0;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.9), transparent 70%),
+        #f4eddf;
+      cursor: pointer;
+    }
+
+    .album-page-current {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(47, 42, 30, 0.16);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .album-page-current.fade-out {
+      opacity: 0;
+      transform: translateY(6px) scale(0.99);
+    }
+
+    .album-page-current.fade-in {
+      animation: albumPhotoFadeIn 360ms ease both;
+    }
+
+    @keyframes albumPhotoFadeIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .album-page:focus-visible,
+    .album-cover:focus-visible,
+    .album-control:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+      z-index: 3;
+    }
+
+    .album-photo-mat {
+      position: relative;
+      display: grid;
+      width: 100%;
+      height: 100%;
+      padding: clamp(0.7rem, 2vw, 1.2rem);
+      place-items: center;
+      background: #fffdf8;
+      box-shadow: 0 10px 24px rgba(47, 42, 30, 0.16);
+      transform: rotate(-1deg);
+    }
+
+
+
+    .album-photo-mat img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #e7e0d2;
+    }
+
+    .album-photo-empty {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(91, 112, 82, 0.13);
+      background:
+        radial-gradient(ellipse at center, rgba(255, 255, 255, 0.82), transparent 68%),
+        linear-gradient(145deg, #e9e4d8, #f5f0e5 55%, #e5e0d4);
+    }
+
+    .album-cover {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: grid;
+      padding: 2rem;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 20px;
+      background:
+        radial-gradient(ellipse at 78% 20%, rgba(134, 239, 172, 0.2), transparent 34%),
+        linear-gradient(135deg, #08291d 0%, #17603a 52%, #0b3523 100%);
+      box-shadow: inset 0 0 0 10px rgba(251, 191, 36, 0.07), inset 0 0 0 11px rgba(251, 191, 36, 0.3), 12px 18px 32px rgba(0, 0, 0, 0.35);
+      color: #f0fdf4;
+      cursor: pointer;
+      font: inherit;
+      transform-origin: left center;
+      will-change: transform;
+      transition: transform 600ms cubic-bezier(0.65, 0, 0.35, 1);
+      backface-visibility: hidden;
+    }
+
+    .album-cover::before,
+    .album-cover::after {
+      content: '';
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(134, 239, 172, 0.24);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .album-cover::before {
+      top: -115px;
+      right: -75px;
+    }
+
+    .album-cover::after {
+      bottom: -135px;
+      left: -90px;
+      width: 280px;
+      height: 280px;
+    }
+
+    .album-cover:hover {
+      box-shadow: inset 0 0 0 10px rgba(251, 191, 36, 0.08), inset 0 0 0 11px rgba(251, 191, 36, 0.4), 16px 22px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    .album-title {
+      position: relative;
+      color: #f0fdf4;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 7vw, 4.7rem);
+      line-height: 1.08;
+      text-align: center;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
+    }
+
+    .photo-album.is-open .album-cover {
+      z-index: 0;
+      pointer-events: none;
+      transform: rotateY(-180deg);
+    }
+
+    .album-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      height: 0;
+      min-height: 0;
+      margin-top: 0;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: height 250ms ease, margin-top 250ms ease, opacity 250ms ease, transform 250ms ease, visibility 250ms ease;
+    }
+
+    .photo-album.is-open .album-controls {
+      height: 56px;
+      min-height: 56px;
+      margin-top: 1.1rem;
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .album-control {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      place-items: center;
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      border-radius: 50%;
+      background: rgba(20, 83, 45, 0.65);
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+      font-size: 1.35rem;
+      transition: background 180ms ease, border-color 180ms ease, opacity 180ms ease;
+    }
+
+    .album-control:hover:not(:disabled) {
+      border-color: var(--soft-green);
+      background: rgba(22, 101, 52, 0.9);
+    }
+
+    .album-control:disabled {
+      cursor: not-allowed;
+      opacity: 0.4;
+    }
+
+    .album-status {
+      min-width: 62px;
+      color: #c4d9c4;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: #052e16;
+      border-top: 1px solid rgba(134, 239, 172, 0.1);
+      font-size: 0.9rem;
+      opacity: 0.75;
+    }
+
+    footer span {
+      color: var(--moss);
+    }
+
+    /* Music Player */
+    .music-player {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: rgba(11, 46, 31, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(134, 239, 172, 0.25);
+      border-radius: 50px;
+      padding: 0.6rem 1.1rem 0.6rem 0.7rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+    }
+
+    .music-player.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .music-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--moss), #16a34a);
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+      flex-shrink: 0;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4);
+    }
+
+    .music-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .music-info .track-name {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--soft-green);
+    }
+
+    .music-info .track-desc {
+      font-size: 0.7rem;
+      opacity: 0.7;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 1rem;
+        font-size: 0.85rem;
+      }
+
+      .book-spread {
+        min-height: 560px;
+      }
+
+      .book-left-page {
+        padding: 1.6rem;
+      }
+
+      .album-spread {
+        height: clamp(340px, 65vw, 500px);
+      }
+
+      .family-collage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: auto;
+        grid-auto-flow: row dense;
+        gap: 1.1rem;
+      }
+
+      .family-collage-card {
+        grid-column: auto;
+        grid-row: auto;
+        align-self: start;
+        aspect-ratio: var(--family-photo-ratio, 4 / 3);
+      }
+
+      section {
+        padding: 4rem 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      nav {
+        padding: 1rem 1.2rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .book-spread {
+        grid-template-columns: 0.72fr 1.28fr;
+        min-height: 570px;
+      }
+
+      .book-left-page {
+        padding: 1rem 0.75rem;
+      }
+
+      .book-emblem {
+        width: 42px;
+        font-size: 1.1rem;
+      }
+
+      .book-kicker {
+        margin-top: 1.2rem;
+        font-size: 0.6rem;
+        letter-spacing: 0.12em;
+      }
+
+      .book-left-page h3 {
+        font-size: 1.55rem;
+      }
+
+      .book-dedication {
+        font-size: 0.78rem;
+        line-height: 1.5;
+      }
+
+      .book-right-page,
+      .book-page-current,
+      .book-page-turn {
+        padding: 1.1rem 0.8rem;
+      }
+
+      .book-page-label {
+        font-size: 0.58rem;
+        letter-spacing: 0.1em;
+      }
+
+      .book-sender {
+        font-size: 1.15rem;
+      }
+
+      .book-heart-toggle[aria-expanded="true"] {
+        flex-basis: 120px;
+        width: 120px;
+        height: 110px;
+      }
+
+      .book-message p {
+        font-size: 0.82rem;
+      }
+
+      .book-controls {
+        gap: 0.4rem;
+      }
+
+      .book-control {
+        min-width: 0;
+        padding: 0.65rem 0.8rem;
+        font-size: 0.76rem;
+      }
+
+      .album-spread {
+        height: 390px;
+        padding: 8px;
+      }
+
+      .album-page {
+        padding: 0.8rem 0.55rem;
+      }
+
+      .album-photo-mat {
+        padding: 0.55rem;
+      }
+
+      .album-controls {
+        gap: 0.55rem;
+      }
+
+      .album-control {
+        width: 42px;
+        height: 42px;
+      }
+
+      .book-status {
+        min-width: 64px;
+        font-size: 0.72rem;
+      }
+    }
+
+    /* Scroll reveal animation helper */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== SURPRISE OVERLAY ========== -->
+  <div id="surprise-overlay">
+    <!-- Floating leaves -->
+    <div class="leaf" style="left: 8%; animation-delay: 0s; animation-duration: 14s;"></div>
+    <div class="leaf" style="left: 22%; animation-delay: 2s; animation-duration: 11s;"></div>
+    <div class="leaf" style="left: 45%; animation-delay: 4s; animation-duration: 13s;"></div>
+    <div class="leaf" style="left: 68%; animation-delay: 1s; animation-duration: 15s;"></div>
+    <div class="leaf" style="left: 85%; animation-delay: 3s; animation-duration: 12s;"></div>
+
+    <div class="overlay-content">
+      <div class="overlay-title">Something special is waiting for you, Elvie…</div>
+      <p class="overlay-sub">A little rainforest of love just for you, Elvie</p>
+      <button id="surprise-btn">Open the Surprise 🌿</button>
+    </div>
+  </div>
+
+  <!-- Big Birthday Text -->
+  <div id="big-birthday">
+    <h1>Happy 21st Birthday<br>Elvie! 🎉</h1>
+  </div>
+
+  <!-- ========== MAIN PAGE ========== -->
+  <div id="main-content">
+    <nav>
+      <div class="logo">Elvie 🌿</div>
+      <ul class="nav-links">
+        <li><a href="#wishes">Wishes</a></li>
+        <li><a href="#family">Family</a></li>
+        <li><a href="#friends">Friends</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">Elvie’s 21st Birthday</div>
+        <h1>Happy 21st Birthday, Elvie</h1>
+        <p>May your next chapter be as vibrant and full of life as a rainforest after the rain, Elvie.</p>
+      </div>
+      <div class="scroll-hint">
+        <span>Scroll to explore</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M19 12l-7 7-7-7"/>
+        </svg>
+      </div>
+    </header>
+
+    <!-- SECTION 1: Birthday Wishes -->
+    <section id="wishes">
+      <div class="section-inner">
+        <div class="section-header reveal">
+          <span class="emoji">💌</span>
+          <h2>Birthday Wishes</h2>
+          <p>Words from the heart, collected just for you on this special day.</p>
+        </div>
+
+        <div class="wish-book reveal" id="wish-book" role="region" aria-label="Birthday Wishes book">
+          <div class="book-spread">
+            <div class="book-left-page" id="book-left-page" aria-hidden="true" inert>
+              <div>
+                <span class="book-emblem" aria-hidden="true">21</span>
+                <p class="book-kicker">A keepsake for Elvie</p>
+                <h3>Birthday<br>Wishes</h3>
+                <p class="book-dedication">A little book filled with love, laughter, and memories from the people who treasure you.</p>
+              </div>
+              <p class="book-page-count">Turn a page to read each wish</p>
+            </div>
+
+            <div class="book-right-page" id="book-right-page" aria-label="Wish page. Tap outside the message or use Next to turn." aria-hidden="true" inert>
+              <div class="book-page-current" id="book-page-current" role="region" aria-label="Birthday wish" tabindex="-1">
+                <div class="book-page-content">
+                  <span class="book-page-label">A message for you</span>
+                  <h4 class="book-sender">Your birthday wishes</h4>
+                  <div class="book-message"><p>Open the book to begin reading.</p></div>
+                </div>
+              </div>
+              <div class="book-page-turn" id="book-page-turn" aria-hidden="true"></div>
+            </div>
+
+            <button class="book-cover" id="book-cover" type="button" aria-label="Open Birthday Wishes book">
+              <span class="cover-kicker">Elvie's 21st</span>
+              <span class="cover-title">Birthday<br>Wishes</span>
+              <span class="cover-subtitle">A keepsake made with love</span>
+              <span class="cover-hint">Tap to open</span>
+            </button>
+          </div>
+
+          <div class="book-controls" id="book-controls" aria-hidden="true">
+            <button class="book-control" id="book-previous" type="button" aria-label="Previous wish" disabled>← Previous</button>
+            <button class="book-control" id="book-close" type="button" aria-label="Close book" disabled>Cover</button>
+            <span class="book-status" id="book-status" aria-live="polite">Cover</span>
+            <button class="book-control" id="book-next" type="button" aria-label="Next wish" disabled>Next →</button>
+          </div>
+        </div>
+
+        <div id="wish-source" hidden>
+          <div class="wish-card reveal">
+            <div class="from">From Clairmarie</div>
+            <p>Dear Elvie Kunai, I first met you in the beginning of first year- at the department. I can remember we all were looking at our timetable and when I first laid eyes on you, I instantly thought “she’s so pretty” and truth be told Elvie, you’re really such a beautiful girl. Throughout the almost three years I’ve got to know you, you have been nothing but the sweetest person ever! Like when I see you I see the color yellow,pink and brown. Warm, bright and soft. That’s what you are Elvie! You’re so beautiful too, with the brightest and biggest smile ever! And I’ve come to realize that once you set your mind on something you do it! You’re ever so true to your word and you have great boundaries in place, and I respect that. You’re also very smart and I love having conversations with you because you always bring a different perspective on something and it’s so intriguing, I sometimes sit back and play our conversations and just marvel at how amazing you are and how eloquently you put your thoughts into words. Having interacted with you in uni leaves me in no doubt of how amazing you’ll be in your future endeavors, I trust that when you venture into what you want to do, you will blow away everyone you interact with. I wish you all the blessings that come with living a happy, rich,fulfilling life! I wish you the strength to push through tiring days you may have, I wish you the emotionally intelligence to be able to manage your emotions and know what to say, I wish you good health so that you may be able to fulfill all your goals and live a long life to reap the fruits of your hard work, I wish you happy relationships with your family; your friends; and your love life, and lastly I wish you strength and courage to face every adversity that comes your way! May God continue to bless you and keep you. May God continue to help you strive for the best and may He help you achieve your dreams and goals. I wish you nothing but the best, because when you win, we all win. Happy 21st Elvie Kunai. I love you now and forever, can’t wait to see the beautiful woman you are becoming!🩷</p>
+          </div>
+
+          <div class="wish-card reveal">
+            <div class="from">From Niah</div>
+            <p>Dear Elvie,
+
+Happy 21st, you old lady. We are officially not teenagers anymore and I am blaming you for making me feel old.
+
+But seriously, I sat down to write this and I realised I have no idea how to fit 21 years of you into one letter. But I am going to try, because you deserve it.
+
+I will never forget the day (in grade 11) of your magic lollipop. That blue flavour painted your whole lips and tongue blue and you were just there, talking and laughing like nothing was wrong. We were eating something, I cannot even remember what, and we just started taking pictures on my phone because we could not stop laughing.
+
+Then we saw Donz walking out of the classroom and we decided to take his picture and video too. We started calling him and he turned around and squinted his eyes at us. We were dying laughing because he did not have his glasses on, or he just did not wear them. We laughed at the smallest things until it became a core memory of mine. Just thought you should know.
+
+That is one of the things I love most about you. You make everything fun without even trying. And on top of that, you are kind, smart, and so helpful. Like, genuinely. You are the kind of friend who will help even when you do not have to, and you do it with a good heart. I am so lucky to have you.
+
+I am so proud of the person you are becoming. 21 looks good on you, but you have been golden way before today. I hope this year brings you everything you deserve. Good grades, good people, good laughs, and a lot less blue tongues. Unless it is from another magic lollipop, then I will allow it.
+
+Thank you for being my friend. Thank you for the laughs, the pictures, the random moments, and for just being you. I hope we get a hundred more memories like the Donz one.
+
+Happy 21st, Elvie. I love you, my girl.
+
+Love,
+Niah
+
+Just a Bible verse for your 21st
+Proverbs 31:25
+"She is clothed with strength and dignity, she can laugh at the days to come"
+You have been so strong bub and I am so proud of you.
+</p>
+
+
+          </div>
+
+          <div class="wish-card reveal">
+            <div class="from">From Carlos</div>
+            <p>Dear Elvie I honestly don't think I tell you enough how much I appreciate you and how grateful I am to have you in my life. I just want you to know how much you mean to me and how thankful I am for the friendship we share. You've been such a big part of my life, since the first time I met you in grade 9 back in Busu Sec up till now. I genuinely don't know what I would do without you, like seriously. Thank you for being there for me through everything, for buying me food, for listening to me when I needed someone to talk to, for giving me advice especially when it comes to my stupid relationships, and for putting up with all my overthinking and endless stories. No matter what I'm going through, I know I can always count on you, and that means more to me than words could ever explain. You're honestly one of the most amazing people I've ever met. Not just because of the way you've been there for me, but because of the person you are. The way you care for people, the way you show up for the people you love, and the kindness you give to everyone around you is something I genuinely admire. You have such a beautiful heart, and I hope you never forget how much of a difference you make in the lives of the people lucky enough to know you. I appreciate every little thing you've done for me, even the things you probably don't think twice about. The conversations, the laughs, the advice, the comfort, the random moments, and even the times you've had to talk some sense into me. All of it means so much to me. You've been more than just a friend; you've been someone I can trust, lean on, laugh with, cry to, and be completely myself around. I hope you know that I'll always be here for you, just as you've always been there for me. I want to be someone you can come to when life gets hard, when you need advice, when you need someone to listen, or even when you just need someone to laugh with. You never have to feel like you're alone because you'll always have me in your corner. I care about you more than you probably realize, and I love you so much. I'm so grateful that life brought us together, and I wouldn't trade our friendship for anything. Thank you for being you, for being such a wonderful friend, and for being such a special part of my life. Never doubt how loved, appreciated, and important you are to me. You deserve all the happiness, love, and beautiful things this world has to offer. I love you always, Elvie. Thank you for being you.</p>
+          </div>
+
+          <div class="wish-card reveal">
+            <div class="from">From Valdy</div>
+            <p>So fun fact, every time you recall a memory, your brain temporarily unravels and rebuilds it through a process called reconsolidation, giving current emotions, new facts, and outside suggestions a chance to overwrite the original version. I'd like to think that the memory of meeting you, will always be one that can't be edited. The day, the weather, your smile, and that goofy laugh you had when you sat there and watched me eat. I did not know then, what I know now. Of the person you had been all those years. You're strong, and loving, you're kind and thoughtful. You stand on what you believe in and you never fail to let someone know that. 21 Looks good on you budd. I wish you all the best in your future endeavours, in your plans, goals and your future travels. May the world be kinder and brighter for you. And always know, you have great friends who will always have your back no matter what. Happy 21st Birthday Elvie! xoxo. Love ya Baba.~Vinnai._(ps: may we always have 5 more minutes)_</p>
+          </div>
+
+          <div class="wish-card reveal">
+            <div class="from">From Your Solar Panel Pisin :)</div>
+            <p>"And she was so beautiful that all the sunflowers
+turned to face her, as they thought she was the
+"sun", my loving Elvie, you're a warm yellow light
+that pour over everyone you love, and I am so
+grateful I bask in your warmth as much as I want
+and can without consequence and shame. I'm
+so grateful for you, sometimes it's hard to put
+into words just how much, I love you now and
+always, deeper than even I can feel at times,
+thank you for being a constant in my ever-
+changing life. Happy 21st birthday sibla'c !
+-Ella, your infinite bestf</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Family Photos -->
+    <section id="family">
+      <div class="section-inner">
+        <div class="section-header family-header reveal">
+          <span class="emoji">🌿</span>
+          <h2>Family Moments</h2>
+        </div>
+
+        <div class="family-collage" role="group" aria-label="Family photo collage">
+          <svg class="family-vine-definitions" viewBox="0 0 44 260" aria-hidden="true" focusable="false">
+            <defs>
+              <g id="family-vine-line-art" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 0 C12 15 31 22 21 39 S14 63 23 80 S30 106 18 123 S14 148 24 164 S31 190 19 207 S14 235 22 260" />
+                <path d="M21 25 C13 14 7 11 3 14 C4 22 11 28 21 25 Z M21 25 Q11 20 3 14" />
+                <path d="M20 50 C27 39 35 36 41 39 C40 47 32 53 20 50 Z M20 50 Q31 44 41 39" />
+                <path d="M23 77 C14 67 8 64 4 67 C5 75 13 81 23 77 Z M23 77 Q13 72 4 67" />
+                <path d="M22 102 C29 93 37 91 42 95 C40 103 32 108 22 102 Z M22 102 Q33 98 42 95" />
+                <path d="M18 132 C10 121 4 120 2 124 C4 132 10 137 18 132 Z M18 132 Q9 128 2 124" />
+                <path d="M23 157 C30 147 37 146 42 150 C40 158 32 163 23 157 Z M23 157 Q33 153 42 150" />
+                <path d="M23 183 C14 174 7 172 3 176 C5 184 12 189 23 183 Z M23 183 Q13 179 3 176" />
+                <path d="M19 210 C27 201 35 199 40 203 C38 211 30 216 19 210 Z M19 210 Q30 206 40 203" />
+                <path d="M20 235 C12 226 7 224 3 228 C5 236 12 241 20 235 Z M20 235 Q11 231 3 228" />
+              </g>
+            </defs>
+          </svg>
+          <figure class="family-collage-card family-card-1 reveal">
+            <img src="assets/family-photo-1.jpeg" alt="Family gathered together outdoors" loading="lazy" decoding="async">
+            <svg class="family-vine-art family-vine-left" viewBox="0 0 44 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#family-vine-line-art"></use></svg>
+            <svg class="family-vine-art family-vine-right" viewBox="0 0 44 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g transform="translate(44 0) scale(-1 1)"><use href="#family-vine-line-art"></use></g></svg>
+          </figure>
+          <figure class="family-collage-card family-card-2 reveal">
+            <img src="assets/family-photo-2.jpg" alt="Family celebrating around a birthday cake" loading="lazy" decoding="async">
+            <svg class="family-vine-art family-vine-left" viewBox="0 0 44 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#family-vine-line-art"></use></svg>
+            <svg class="family-vine-art family-vine-right" viewBox="0 0 44 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g transform="translate(44 0) scale(-1 1)"><use href="#family-vine-line-art"></use></g></svg>
+          </figure>
+          <figure class="family-collage-card family-card-3 reveal">
+            <img src="assets/family-photo-3.jpg" alt="Elvie with family in the garden" loading="lazy" decoding="async">
+            <svg class="family-vine-art family-vine-left" viewBox="0 0 44 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#family-vine-line-art"></use></svg>
+            <svg class="family-vine-art family-vine-right" viewBox="0 0 44 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g transform="translate(44 0) scale(-1 1)"><use href="#family-vine-line-art"></use></g></svg>
+          </figure>
+          <figure class="family-collage-card family-card-4 reveal">
+            <img src="assets/family-photo-4.jpg" alt="Elvie standing in front of an airplane" loading="lazy" decoding="async">
+            <svg class="family-vine-art family-vine-left" viewBox="0 0 44 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#family-vine-line-art"></use></svg>
+            <svg class="family-vine-art family-vine-right" viewBox="0 0 44 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g transform="translate(44 0) scale(-1 1)"><use href="#family-vine-line-art"></use></g></svg>
+          </figure>
+          <figure class="family-collage-card family-card-5 reveal">
+            <img src="assets/family-photo-5.jpg" alt="Family gathered around a table" loading="lazy" decoding="async">
+            <svg class="family-vine-art family-vine-left" viewBox="0 0 44 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#family-vine-line-art"></use></svg>
+            <svg class="family-vine-art family-vine-right" viewBox="0 0 44 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g transform="translate(44 0) scale(-1 1)"><use href="#family-vine-line-art"></use></g></svg>
+          </figure>
+          <figure class="family-collage-card family-card-6 reveal">
+            <img src="assets/family-photo-6.jpeg" alt="Three family members standing together outdoors" loading="lazy" decoding="async">
+            <svg class="family-vine-art family-vine-left" viewBox="0 0 44 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#family-vine-line-art"></use></svg>
+            <svg class="family-vine-art family-vine-right" viewBox="0 0 44 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g transform="translate(44 0) scale(-1 1)"><use href="#family-vine-line-art"></use></g></svg>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Friends -->
+    <section id="friends">
+      <div class="section-inner">
+        <div class="photo-album reveal" id="friend-album" role="region" aria-label="Friends and Close Ones photo album">
+          <div class="album-spread" aria-hidden="true" inert>
+            <button class="album-page album-page-current" type="button" aria-label="Next photo page" tabindex="-1">
+              <span class="album-photo-mat"><span class="album-photo-empty" aria-hidden="true"></span></span>
+            </button>
+          </div>
+
+          <button class="album-cover" type="button" aria-label="Open Friends and Close Ones photo album">
+            <span class="album-title">Memory Lane</span>
+          </button>
+
+          <div class="album-controls" aria-hidden="true">
+            <button class="album-control" type="button" aria-label="Previous photo page" disabled>‹</button>
+            <button class="album-control" type="button" aria-label="Close album to cover" disabled>▣</button>
+            <span class="album-status" aria-live="polite">01 / 31</span>
+            <button class="album-control" type="button" aria-label="Next photo page" disabled>›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Made with love for Elvie Kunai’s 21st birthday <span>🌿</span><br>
+      <small style="opacity:0.6; margin-top:0.5rem; display:block;">Tropical rainforest theme • 2026</small>
+    </footer>
+  </div>
+
+  <!-- Music Player -->
+  <div class="music-player" id="music-player">
+    <button class="music-btn" id="music-toggle" aria-label="Play or pause music">▶</button>
+    <div class="music-info">
+      <span class="track-name">Would That I</span>
+      <span class="track-desc">Hozier</span>
+    </div>
+  </div>
+
+  <!-- Audio element -->
+  <audio id="bg-music" loop preload="metadata">
+    <source src="assets/hozier-would-that-i.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    document.querySelectorAll('.family-collage-card img').forEach(image => {
+      const showWholeLandscape = () => {
+        if (!image.naturalWidth || !image.naturalHeight) return;
+
+        const card = image.closest('.family-collage-card');
+        card.style.setProperty('--family-photo-ratio', `${image.naturalWidth} / ${image.naturalHeight}`);
+
+        if (image.naturalWidth > image.naturalHeight) {
+          image.classList.add('is-landscape');
+          card.classList.add('is-landscape');
+          card.style.setProperty('--family-photo-background', `url("${image.currentSrc}")`);
+        }
+      };
+
+      if (image.complete) {
+        showWholeLandscape();
+      } else {
+        image.addEventListener('load', showWholeLandscape, { once: true });
+      }
+    });
+
+    // ========== SURPRISE LOGIC ==========
+    const overlay = document.getElementById('surprise-overlay');
+    const btn = document.getElementById('surprise-btn');
+    const mainContent = document.getElementById('main-content');
+    const bigBirthday = document.getElementById('big-birthday');
+
+    const balloonColors = ['#22c55e', '#86efac', '#fbbf24', '#fb7185', '#60a5fa', '#c084fc', '#f472b6'];
+
+    function createBalloon() {
+      const balloon = document.createElement('div');
+      balloon.className = 'balloon';
+      balloon.style.left = Math.random() * 100 + 'vw';
+      balloon.style.background = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+      balloon.style.animationDuration = (5 + Math.random() * 3) + 's';
+      balloon.style.animationDelay = (Math.random() * 0.8) + 's';
+      document.body.appendChild(balloon);
+      setTimeout(() => balloon.remove(), 8000);
+    }
+
+    function createConfetti() {
+      const colors = ['#22c55e', '#fbbf24', '#fb7185', '#86efac', '#ffffff', '#60a5fa'];
+      for (let i = 0; i < 80; i++) {
+        const conf = document.createElement('div');
+        conf.className = 'confetti';
+        conf.style.left = Math.random() * 100 + 'vw';
+        conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+        conf.style.width = (6 + Math.random() * 8) + 'px';
+        conf.style.height = (6 + Math.random() * 8) + 'px';
+        conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        conf.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+        conf.style.animationDelay = (Math.random() * 1.2) + 's';
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 6000);
+      }
+    }
+
+    btn.addEventListener('click', () => {
+      // Launch balloons
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => createBalloon(), i * 120);
+      }
+
+      // Confetti
+      createConfetti();
+
+      // Show big birthday text
+      setTimeout(() => {
+        bigBirthday.classList.add('show');
+      }, 400);
+
+      // Hide overlay and show main content
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        mainContent.classList.add('visible');
+        // Show music player and try to start music
+        document.getElementById('music-player').classList.add('visible');
+        tryPlayMusic();
+      }, 2200);
+
+      // Hide big text after a while
+      setTimeout(() => {
+        bigBirthday.style.transition = 'opacity 1s ease';
+        bigBirthday.style.opacity = '0';
+      }, 3800);
+    });
+
+    // ========== MUSIC PLAYER ==========
+    const audio = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-toggle');
+    let isPlaying = false;
+
+    function tryPlayMusic() {
+      audio.volume = 0.45; // soft volume
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          isPlaying = true;
+          musicBtn.textContent = '❚❚';
+        }).catch(() => {
+          isPlaying = false;
+          musicBtn.textContent = '▶';
+        });
+      }
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        audio.pause();
+        musicBtn.textContent = '▶';
+        isPlaying = false;
+      } else {
+        audio.play().then(() => {
+          musicBtn.textContent = '❚❚';
+          isPlaying = true;
+        }).catch(err => {
+          console.error('Unable to play the selected track.', err);
+          alert('Unable to play the track. Please check your audio settings and try again.');
+        });
+      }
+    });
+
+    // ========== BIRTHDAY WISHES BOOK ==========
+    const wishBook = document.getElementById('wish-book');
+    const wishSource = document.getElementById('wish-source');
+    const wishCards = Array.from(wishSource.querySelectorAll('.wish-card'));
+    const bookCover = document.getElementById('book-cover');
+    const bookPage = document.getElementById('book-page-current');
+    const bookTurnPage = document.getElementById('book-page-turn');
+    const bookLeftPage = document.getElementById('book-left-page');
+    const bookRightPage = document.getElementById('book-right-page');
+    const bookControls = document.getElementById('book-controls');
+    const bookPrevious = document.getElementById('book-previous');
+    const bookClose = document.getElementById('book-close');
+    const bookNext = document.getElementById('book-next');
+    const bookStatus = document.getElementById('book-status');
+    let currentWishIndex = -1;
+    let isPageTurning = false;
+    let turnFallback;
+
+    function renderWishPage(target, index) {
+      const source = wishCards[index];
+      const content = document.createElement('div');
+      content.className = 'book-page-content';
+
+      const label = document.createElement('span');
+      label.className = 'book-page-label';
+      label.textContent = `Wish ${index + 1} of ${wishCards.length}`;
+
+      const sender = document.createElement('h4');
+      sender.className = 'book-sender';
+      sender.textContent = source.querySelector('.from').textContent;
+
+      if (index === 3 || index === 4) {
+        const senderRow = document.createElement('div');
+        senderRow.className = 'book-sender-row';
+
+        const heart = document.createElement('button');
+        heart.className = 'book-heart-toggle';
+        heart.type = 'button';
+        heart.setAttribute('aria-expanded', 'false');
+        heart.setAttribute('aria-label', 'Reveal the hidden family photo');
+
+        const heartIcon = document.createElement('span');
+        heartIcon.className = 'book-heart-icon';
+        heartIcon.setAttribute('aria-hidden', 'true');
+        heartIcon.textContent = '♥';
+
+        const heartPhoto = document.createElement('img');
+        heartPhoto.className = 'book-heart-photo';
+        heartPhoto.src = index === 3 ? 'assets/wish-heart-4.jpeg' : 'assets/wish-heart-5.jpeg';
+        heartPhoto.alt = '';
+        heartPhoto.draggable = false;
+        heart.append(heartIcon, heartPhoto);
+
+        const heartHint = document.createElement('p');
+        heartHint.className = 'book-heart-hint';
+        heartHint.setAttribute('aria-live', 'polite');
+        heartHint.textContent = 'Press the heart to reveal a photo';
+
+        heart.addEventListener('click', (event) => {
+          event.stopPropagation();
+          const isExpanded = heart.getAttribute('aria-expanded') === 'true';
+          heart.setAttribute('aria-expanded', String(!isExpanded));
+          heart.setAttribute('aria-label', isExpanded ? 'Reveal the hidden family photo' : 'Hide the family photo');
+          heartHint.textContent = isExpanded
+            ? 'Press the heart to reveal a photo'
+            : 'Photo revealed — press the heart to close it';
+        });
+
+        senderRow.append(sender, heart);
+        content.append(label, senderRow, heartHint);
+      } else {
+        content.append(label, sender);
+      }
+
+      const message = document.createElement('div');
+      message.className = 'book-message';
+      message.appendChild(source.querySelector('p').cloneNode(true));
+
+      content.append(message);
+      target.replaceChildren(content);
+    }
+
+    function updateBookControls() {
+      const isOpen = wishBook.classList.contains('is-open');
+      bookPrevious.disabled = !isOpen || isPageTurning || currentWishIndex <= 0;
+      bookClose.disabled = !isOpen || isPageTurning;
+      bookNext.disabled = !isOpen || isPageTurning || currentWishIndex >= wishCards.length - 1;
+      bookStatus.textContent = isOpen
+        ? `Wish ${currentWishIndex + 1} of ${wishCards.length}`
+        : 'Cover';
+    }
+
+    function openWishBook() {
+      if (wishBook.classList.contains('is-open')) return;
+      currentWishIndex = 0;
+      renderWishPage(bookPage, currentWishIndex);
+      wishBook.classList.add('is-open');
+      bookLeftPage.removeAttribute('inert');
+      bookLeftPage.removeAttribute('aria-hidden');
+      bookRightPage.removeAttribute('inert');
+      bookRightPage.removeAttribute('aria-hidden');
+      bookControls.removeAttribute('aria-hidden');
+      bookCover.disabled = true;
+      bookCover.tabIndex = -1;
+      bookCover.setAttribute('aria-hidden', 'true');
+      updateBookControls();
+      bookPage.focus({ preventScroll: true });
+    }
+
+    function closeWishBook() {
+      if (isPageTurning) return;
+      wishBook.classList.remove('is-open');
+      bookCover.disabled = false;
+      bookCover.tabIndex = 0;
+      bookCover.removeAttribute('aria-hidden');
+      currentWishIndex = -1;
+      updateBookControls();
+      bookCover.focus();
+      bookLeftPage.setAttribute('inert', '');
+      bookLeftPage.setAttribute('aria-hidden', 'true');
+      bookRightPage.setAttribute('inert', '');
+      bookRightPage.setAttribute('aria-hidden', 'true');
+      bookControls.setAttribute('aria-hidden', 'true');
+    }
+
+    function finishPageTurn() {
+      window.clearTimeout(turnFallback);
+      bookTurnPage.className = 'book-page-turn';
+      isPageTurning = false;
+      updateBookControls();
+    }
+
+    function turnWishPage(direction) {
+      if (!wishBook.classList.contains('is-open') || isPageTurning) return;
+
+      const nextIndex = currentWishIndex + direction;
+      if (nextIndex < 0 || nextIndex >= wishCards.length) return;
+
+      const currentContent = bookPage.firstElementChild;
+      bookTurnPage.replaceChildren(currentContent.cloneNode(true));
+      renderWishPage(bookPage, nextIndex);
+      currentWishIndex = nextIndex;
+      isPageTurning = true;
+      updateBookControls();
+      bookTurnPage.classList.add(direction > 0 ? 'turn-forward' : 'turn-backward');
+      turnFallback = window.setTimeout(finishPageTurn, 950);
+    }
+
+    bookCover.addEventListener('click', openWishBook);
+    bookPrevious.addEventListener('click', () => turnWishPage(-1));
+    bookNext.addEventListener('click', () => turnWishPage(1));
+    bookClose.addEventListener('click', closeWishBook);
+    bookRightPage.addEventListener('click', (event) => {
+      if (!event.target.closest('.book-message, .book-heart-toggle')) turnWishPage(1);
+    });
+    bookTurnPage.addEventListener('animationend', finishPageTurn);
+
+    // ========== PHOTO ALBUMS ==========
+    const friendAlbumPhotos = [
+      { src: 'assets/friend-photo-2.jpg', alt: 'Elvie smiling with color powder on her face' },
+      { src: 'assets/friend-photo-1.jpeg', alt: 'Three friends standing together outdoors at night' },
+      { src: 'assets/friend-photo-3.jpg', alt: 'Elvie standing beside her mother outdoors' },
+      { src: 'assets/friend-photo-4.jpg', alt: 'Elvie with two family members in a garden' },
+      { src: 'assets/friend-photo-5.jpg', alt: 'Elvie in school uniform outdoors' },
+      { src: 'assets/friend-photo-6.jpeg', alt: 'Elvie with a family member' },
+      { src: 'assets/friend-photo-7.jpeg', alt: 'Elvie smiling outdoors in a Broncos jersey' },
+      { src: 'assets/friend-photo-8.jpeg', alt: 'Elvie and a friend smiling for a selfie' },
+      { src: 'assets/friend-photo-9.jpeg', alt: 'Elvie with friends at night' },
+      { src: 'assets/friend-photo-10.jpeg', alt: 'Friends sitting together in school uniforms' },
+      { src: 'assets/friend-photo-11.jpeg', alt: 'Elvie and a friend on a staircase' },
+      { src: 'assets/friend-photo-12.jpeg', alt: 'Elvie standing with a friend outdoors' },
+      { src: 'assets/friend-photo-13.jpeg', alt: 'Two friends taking a selfie outdoors under a tree' },
+      { src: 'assets/friend-photo-14.jpeg', alt: 'Elvie with two friends at night' },
+      { src: 'assets/friend-photo-15.jpeg', alt: 'Two friends spending time outdoors' },
+      { src: 'assets/friend-photo-16.jpeg', alt: 'Elvie and a friend smiling beneath a house' },
+      { src: 'assets/friend-photo-17.jpeg', alt: 'Elvie with two friends enjoying ice cream' },
+      { src: 'assets/friend-photo-18.jpeg', alt: 'Elvie and a friend smiling for a selfie' },
+      { src: 'assets/friend-photo-19.jpeg', alt: 'Friends taking a photo together at night' },
+      { src: 'assets/friend-photo-20.jpeg', alt: 'Elvie with friends at a family gathering' },
+      { src: 'assets/friend-photo-21.jpeg', alt: 'Elvie and family at a graduation ceremony' },
+      { src: 'assets/friend-photo-22.jpeg', alt: 'A young woman with flowers in her hair' },
+      { src: 'assets/friend-photo-23.jpeg', alt: 'A graduate posing with family after a ceremony' },
+      { src: 'assets/friend-photo-24.jpeg', alt: 'Elvie jumping outdoors' },
+      { src: 'assets/friend-photo-25.jpeg', alt: 'Family spending time together outdoors' },
+      { src: 'assets/friend-photo-26.jpeg', alt: 'Elvie smiling in a night photo' },
+      { src: 'assets/friend-photo-27.jpeg', alt: 'Elvie with friends at night' },
+      { src: 'assets/friend-photo-28.jpeg', alt: 'Two friends jumping by the beach' },
+      { src: 'assets/friend-photo-29.jpeg', alt: 'Elvie taking a selfie with friends outdoors' },
+      { src: 'assets/friend-photo-30.jpeg', alt: 'Elvie smiling among plumeria flowers' },
+      { src: 'assets/friend-photo-31.jpeg', alt: 'Family celebrating together around a birthday cake' }
+    ];
+
+    function initializePhotoAlbum(album, photos) {
+      const spread = album.querySelector('.album-spread');
+      const cover = album.querySelector('.album-cover');
+      const page = album.querySelector('.album-page-current');
+      const controls = album.querySelector('.album-controls');
+      const previous = controls.querySelector('[aria-label="Previous photo page"]');
+      const close = controls.querySelector('[aria-label="Close album to cover"]');
+      const next = controls.querySelector('[aria-label="Next photo page"]');
+      const status = controls.querySelector('.album-status');
+      const pageCount = photos.length;
+      let currentPage = -1;
+      let isTurning = false;
+      let turnTimeout;
+
+      function renderPhoto(target, index) {
+        const mat = document.createElement('span');
+        mat.className = 'album-photo-mat';
+        const photo = photos[index];
+
+        if (photo) {
+          const image = document.createElement('img');
+          image.src = photo.src;
+          image.alt = photo.alt;
+          image.loading = 'eager';
+          image.decoding = 'async';
+          mat.appendChild(image);
+        } else {
+          const emptyFrame = document.createElement('span');
+          emptyFrame.className = 'album-photo-empty';
+          emptyFrame.setAttribute('aria-hidden', 'true');
+          mat.appendChild(emptyFrame);
+        }
+
+        target.replaceChildren(mat);
+      }
+
+      function renderPage(index) {
+        renderPhoto(page, index);
+      }
+
+      function updateControls() {
+        const isOpen = album.classList.contains('is-open');
+        previous.disabled = !isOpen || isTurning || currentPage <= 0;
+        page.disabled = !isOpen || isTurning || currentPage >= pageCount - 1;
+        close.disabled = !isOpen || isTurning;
+        next.disabled = !isOpen || isTurning || currentPage >= pageCount - 1;
+        status.textContent = `${String(Math.max(currentPage, 0) + 1).padStart(2, '0')} / ${String(pageCount).padStart(2, '0')}`;
+      }
+
+      function openAlbum() {
+        if (album.classList.contains('is-open')) return;
+        currentPage = 0;
+        renderPage(currentPage);
+        album.classList.add('is-open');
+        spread.removeAttribute('inert');
+        spread.removeAttribute('aria-hidden');
+        page.tabIndex = 0;
+        controls.removeAttribute('aria-hidden');
+        cover.disabled = true;
+        cover.tabIndex = -1;
+        cover.setAttribute('aria-hidden', 'true');
+        updateControls();
+        page.focus({ preventScroll: true });
+      }
+
+      function closeAlbum() {
+        if (isTurning) return;
+        album.classList.remove('is-open');
+        cover.disabled = false;
+        cover.tabIndex = 0;
+        cover.removeAttribute('aria-hidden');
+        currentPage = -1;
+        updateControls();
+        cover.focus();
+        spread.setAttribute('inert', '');
+        spread.setAttribute('aria-hidden', 'true');
+        page.tabIndex = -1;
+        controls.setAttribute('aria-hidden', 'true');
+      }
+
+      function finishTurn() {
+        window.clearTimeout(turnTimeout);
+        page.classList.remove('fade-out', 'fade-in');
+        isTurning = false;
+        updateControls();
+      }
+
+      function turnPage(direction) {
+        if (!album.classList.contains('is-open') || isTurning) return;
+        const nextPage = currentPage + direction;
+        if (nextPage < 0 || nextPage >= pageCount) return;
+
+        isTurning = true;
+        updateControls();
+        page.classList.remove('fade-in');
+        page.classList.add('fade-out');
+        turnTimeout = window.setTimeout(() => {
+          currentPage = nextPage;
+          renderPage(currentPage);
+          page.classList.remove('fade-out');
+          page.classList.add('fade-in');
+          turnTimeout = window.setTimeout(finishTurn, 450);
+        }, 180);
+      }
+
+      cover.addEventListener('click', openAlbum);
+      previous.addEventListener('click', () => turnPage(-1));
+      next.addEventListener('click', () => turnPage(1));
+      close.addEventListener('click', closeAlbum);
+      page.addEventListener('click', () => turnPage(1));
+      page.addEventListener('animationend', (event) => {
+        if (event.animationName === 'albumPhotoFadeIn') finishTurn();
+      });
+      album.addEventListener('keydown', (event) => {
+        if (!album.classList.contains('is-open')) return;
+        if (event.key === 'ArrowRight') turnPage(1);
+        if (event.key === 'ArrowLeft') turnPage(-1);
+        if (event.key === 'Escape') closeAlbum();
+      });
+    }
+
+    initializePhotoAlbum(document.getElementById('friend-album'), friendAlbumPhotos);
+
+    // ========== SCROLL REVEAL ==========
+    const reveals = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
