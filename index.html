@@ -6,7 +6,7 @@
   <title>Happy 21st Birthday, Elvie 🌿</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --deep-green: #0b2e1f;
@@ -44,12 +44,14 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: linear-gradient(160deg, #052e16 0%, #14532d 40%, #166534 100%);
+      background:
+        radial-gradient(ellipse at 50% 44%, rgba(7, 28, 14, 0.64), rgba(0, 0, 0, 0.96) 72%),
+        linear-gradient(145deg, #06120a, #010302);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: opacity 1.2s ease, visibility 1.2s ease;
+      transition: opacity 1.2s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 1.2s ease;
     }
 
     #surprise-overlay.hidden {
@@ -58,10 +60,19 @@
       pointer-events: none;
     }
 
+    #surprise-overlay.opening .overlay-content {
+      opacity: 0;
+      transform: translateY(-12px) scale(0.98);
+      filter: blur(4px);
+    }
+
     .overlay-content {
+      width: min(92vw, 900px);
+      padding: 1.5rem;
       text-align: center;
       z-index: 2;
       position: relative;
+      transition: opacity 550ms ease, transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1), filter 550ms ease;
     }
 
     .overlay-title {
@@ -69,15 +80,17 @@
       font-size: clamp(1.8rem, 5vw, 3.2rem);
       font-weight: 700;
       margin-bottom: 0.5rem;
-      color: var(--soft-green);
-      text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      color: #edfff0;
+      text-shadow: 0 0 8px rgba(134, 239, 172, 0.75), 0 0 24px rgba(34, 197, 94, 0.55), 0 6px 24px rgba(0, 0, 0, 0.95);
     }
 
     .overlay-sub {
       font-size: 1.1rem;
-      opacity: 0.85;
+      color: #d7ffe0;
+      opacity: 0.95;
       margin-bottom: 2.5rem;
       font-weight: 300;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
     }
 
     #surprise-btn {
@@ -105,6 +118,10 @@
       transform: translateY(-1px);
     }
 
+    #surprise-btn:disabled {
+      cursor: wait;
+    }
+
     /* Floating leaves in overlay */
     .leaf {
       position: absolute;
@@ -112,15 +129,15 @@
       height: 28px;
       background: var(--moss);
       border-radius: 0 100% 0 100%;
-      opacity: 0.25;
+      opacity: 0.1;
       animation: floatLeaf 12s linear infinite;
       pointer-events: none;
     }
 
     @keyframes floatLeaf {
       0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-      10% { opacity: 0.3; }
-      90% { opacity: 0.25; }
+      10% { opacity: 0.14; }
+      90% { opacity: 0.1; }
       100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
     }
 
@@ -176,9 +193,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 1rem;
+      background: radial-gradient(ellipse at center, #071109 0%, #010302 72%, #000 100%);
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.8s ease;
+      transition: opacity 0.7s ease;
     }
 
     #big-birthday.show {
@@ -186,19 +205,38 @@
     }
 
     #big-birthday h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.5rem, 10vw, 5.5rem);
+      max-width: 100%;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.25rem, 9.5vw, 7rem);
       font-weight: 700;
-      color: white;
+      color: #edfff0;
       text-align: center;
-      text-shadow: 0 8px 40px rgba(0,0,0,0.5);
-      line-height: 1.15;
-      animation: popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      line-height: 1.05;
+      -webkit-text-stroke: 1px rgba(161, 255, 178, 0.9);
+      text-shadow: 0 2px 0 #031108, 0 0 7px #d6ffdc, 0 0 18px #36ff64, 0 0 42px rgba(34, 197, 94, 0.95), 7px 12px 20px rgba(0, 0, 0, 0.98);
     }
 
-    @keyframes popIn {
-      0% { transform: scale(0.3); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
+    .birthday-writing-line {
+      display: block;
+      width: max-content;
+      max-width: 100%;
+      margin-inline: auto;
+      clip-path: inset(0 100% 0 0);
+      opacity: 0;
+      white-space: nowrap;
+    }
+
+    #big-birthday.show .birthday-writing-line:first-child {
+      animation: writeBirthday 2s cubic-bezier(0.52, 0, 0.32, 1) 250ms forwards;
+    }
+
+    #big-birthday.show .birthday-writing-line:last-child {
+      animation: writeBirthday 1.25s cubic-bezier(0.52, 0, 0.32, 1) 1.7s forwards;
+    }
+
+    @keyframes writeBirthday {
+      0% { clip-path: inset(0 100% 0 0); opacity: 1; }
+      100% { clip-path: inset(0 0 0 0); opacity: 1; }
     }
 
     /* ========== MAIN CONTENT ========== */
@@ -823,6 +861,18 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      #surprise-overlay,
+      .overlay-content,
+      #big-birthday,
+      #main-content {
+        transition-duration: 1ms;
+      }
+
+      #big-birthday.show .birthday-writing-line {
+        animation-duration: 1ms;
+        animation-delay: 0ms;
+      }
+
       .book-cover,
       .album-cover,
       .book-heart-toggle,
@@ -1454,7 +1504,10 @@
 
   <!-- Big Birthday Text -->
   <div id="big-birthday">
-    <h1>Happy 21st Birthday<br>Elvie! 🎉</h1>
+    <h1 aria-label="Happy 21st Birthday, Elvie!">
+      <span class="birthday-writing-line" aria-hidden="true">Happy 21st Birthday</span>
+      <span class="birthday-writing-line" aria-hidden="true">Elvie!</span>
+    </h1>
   </div>
 
   <!-- ========== MAIN PAGE ========== -->
@@ -1761,6 +1814,9 @@ changing life. Happy 21st birthday sibla'c !
     }
 
     btn.addEventListener('click', () => {
+      btn.disabled = true;
+      overlay.classList.add('opening');
+
       // Launch balloons
       for (let i = 0; i < 18; i++) {
         setTimeout(() => createBalloon(), i * 120);
@@ -1787,7 +1843,7 @@ changing life. Happy 21st birthday sibla'c !
       setTimeout(() => {
         bigBirthday.style.transition = 'opacity 1s ease';
         bigBirthday.style.opacity = '0';
-      }, 3800);
+      }, 5000);
     });
 
     // ========== MUSIC PLAYER ==========
