@@ -204,16 +204,21 @@
       opacity: 1;
     }
 
+    #big-birthday.fade-out {
+      opacity: 0;
+    }
+
     #big-birthday h1 {
       max-width: 100%;
       font-family: 'Dancing Script', cursive;
       font-size: clamp(2.25rem, 9.5vw, 7rem);
-      font-weight: 700;
+      font-weight: 600;
       color: #edfff0;
       text-align: center;
       line-height: 1.05;
-      -webkit-text-stroke: 1px rgba(161, 255, 178, 0.9);
-      text-shadow: 0 2px 0 #031108, 0 0 7px #d6ffdc, 0 0 18px #36ff64, 0 0 42px rgba(34, 197, 94, 0.95), 7px 12px 20px rgba(0, 0, 0, 0.98);
+      -webkit-text-stroke: 1.25px rgba(161, 255, 178, 0.95);
+      paint-order: stroke fill;
+      text-shadow: 0 0 10px rgba(214, 255, 220, 0.8), 0 0 26px rgba(34, 197, 94, 0.65);
     }
 
     .birthday-writing-line {
@@ -224,14 +229,15 @@
       clip-path: inset(0 100% 0 0);
       opacity: 0;
       white-space: nowrap;
+      will-change: clip-path, opacity;
     }
 
     #big-birthday.show .birthday-writing-line:first-child {
-      animation: writeBirthday 2s cubic-bezier(0.52, 0, 0.32, 1) 250ms forwards;
+      animation: writeBirthday 1.8s cubic-bezier(0.45, 0, 0.55, 1) 150ms forwards;
     }
 
     #big-birthday.show .birthday-writing-line:last-child {
-      animation: writeBirthday 1.25s cubic-bezier(0.52, 0, 0.32, 1) 1.7s forwards;
+      animation: writeBirthday 950ms cubic-bezier(0.45, 0, 0.55, 1) 1.65s forwards;
     }
 
     @keyframes writeBirthday {
@@ -242,8 +248,8 @@
     /* ========== MAIN CONTENT ========== */
     #main-content {
       opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 1.4s ease 0.6s, transform 1.4s ease 0.6s;
+      transform: translateY(24px);
+      transition: opacity 900ms ease 180ms, transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1) 180ms;
       pointer-events: none;
     }
 
@@ -271,11 +277,94 @@
     }
 
     .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.35rem;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.12rem 0.7rem;
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      border-radius: 999px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.75rem;
       font-weight: 700;
       color: var(--soft-green);
-      letter-spacing: 0.5px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .logo::before,
+    .logo::after {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .logo::before {
+      content: '✿';
+      top: -0.55rem;
+      left: -0.35rem;
+      color: var(--gold);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+    }
+
+    .logo::after {
+      content: '❧';
+      right: -0.55rem;
+      bottom: -0.5rem;
+      color: var(--soft-green);
+      font-size: 1rem;
+      transform: rotate(-18deg);
+    }
+
+    .page-floral-frame {
+      position: absolute;
+      inset: 12px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .page-floral-frame::before {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(134, 239, 172, 0.22);
+      border-radius: 20px;
+      content: '';
+    }
+
+    .page-floral-definitions {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .page-floral-corner {
+      position: absolute;
+      width: 88px;
+      height: 88px;
+      color: var(--soft-green);
+    }
+
+    .page-floral-corner--top-left {
+      top: 0;
+      left: 0;
+    }
+
+    .page-floral-corner--top-right {
+      top: 0;
+      right: 0;
+      transform: scaleX(-1);
+    }
+
+    .page-floral-corner--bottom-right {
+      right: 0;
+      bottom: 0;
+      transform: scale(-1);
+    }
+
+    .page-floral-corner--bottom-left {
+      bottom: 0;
+      left: 0;
+      transform: scaleY(-1);
     }
 
     .nav-links {
@@ -866,6 +955,7 @@
       #big-birthday,
       #main-content {
         transition-duration: 1ms;
+        transition-delay: 0ms;
       }
 
       #big-birthday.show .birthday-writing-line {
@@ -1073,7 +1163,7 @@
       height: 100%;
       border-radius: 12px;
       box-shadow: 0 8px 20px rgba(47, 42, 30, 0.16);
-      transition: opacity 180ms ease, transform 180ms ease;
+      transition: opacity 260ms ease, transform 260ms ease;
     }
 
     .album-page-current.fade-out {
@@ -1082,11 +1172,11 @@
     }
 
     .album-page-current.fade-in {
-      animation: albumPhotoFadeIn 360ms ease both;
+      animation: albumPhotoFadeIn 520ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
     }
 
     @keyframes albumPhotoFadeIn {
-      from { opacity: 0; transform: translateY(-6px) scale(0.99); }
+      from { opacity: 0; transform: translateY(-8px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -1371,6 +1461,24 @@
     }
 
     @media (max-width: 480px) {
+      #big-birthday h1 {
+        font-size: clamp(1.75rem, 9.5vw, 2.85rem);
+        -webkit-text-stroke-width: 1px;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+      }
+
+      .page-floral-frame {
+        inset: 8px;
+      }
+
+      .page-floral-corner {
+        width: 58px;
+        height: 58px;
+      }
+
       nav {
         padding: 1rem 1.2rem;
       }
@@ -1512,8 +1620,31 @@
 
   <!-- ========== MAIN PAGE ========== -->
   <div id="main-content">
+    <div class="page-floral-frame" aria-hidden="true">
+      <svg class="page-floral-definitions" aria-hidden="true">
+        <defs>
+          <g id="bagu-floral-sprig" fill="none" stroke="#86efac" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+            <path d="M8 93 C18 69 26 56 41 43 C58 29 66 17 70 6" />
+            <path d="M20 72 C8 69 5 59 9 52 C20 52 27 60 20 72Z" fill="#86efac" fill-opacity="0.22" />
+            <path d="M32 55 C29 42 37 34 46 35 C49 46 43 54 32 55Z" fill="#86efac" fill-opacity="0.22" />
+            <path d="M46 41 C45 29 53 22 63 23 C65 34 57 41 46 41Z" fill="#86efac" fill-opacity="0.22" />
+            <g transform="translate(73 12)" stroke="#fbbf24">
+              <ellipse cy="-6" rx="3.2" ry="5" fill="#fbbf24" fill-opacity="0.7" />
+              <ellipse cy="6" rx="3.2" ry="5" fill="#fbbf24" fill-opacity="0.7" />
+              <ellipse cx="-6" rx="5" ry="3.2" fill="#fbbf24" fill-opacity="0.7" />
+              <ellipse cx="6" rx="5" ry="3.2" fill="#fbbf24" fill-opacity="0.7" />
+              <circle r="2.5" fill="#fff1b8" />
+            </g>
+          </g>
+        </defs>
+      </svg>
+      <svg class="page-floral-corner page-floral-corner--top-left" viewBox="0 0 100 100" focusable="false"><use href="#bagu-floral-sprig"></use></svg>
+      <svg class="page-floral-corner page-floral-corner--top-right" viewBox="0 0 100 100" focusable="false"><use href="#bagu-floral-sprig"></use></svg>
+      <svg class="page-floral-corner page-floral-corner--bottom-right" viewBox="0 0 100 100" focusable="false"><use href="#bagu-floral-sprig"></use></svg>
+      <svg class="page-floral-corner page-floral-corner--bottom-left" viewBox="0 0 100 100" focusable="false"><use href="#bagu-floral-sprig"></use></svg>
+    </div>
     <nav>
-      <div class="logo">Elvie 🌿</div>
+      <div class="logo">Bagu</div>
       <ul class="nav-links">
         <li><a href="#wishes">Wishes</a></li>
         <li><a href="#family">Family</a></li>
@@ -1647,6 +1778,36 @@ thank you for being a constant in my ever-
 changing life. Happy 21st birthday sibla'c !
 -Ella, your infinite bestf</p>
           </div>
+
+          <div class="wish-card reveal">
+            <div class="from">Hassan</div>
+            <p>My Best Friend
+
+My best friend’s a whirlwind, a bundle of cheer,
+With a laugh that can brighten the cloudiest year.
+We dance through the chaos, we sing in the rain,
+With you by my side, there’s no room for pain.
+
+We share all our secrets, our sweets, and our dreams,
+Plotting grand adventures like wild, crazy schemes.
+From late-night iced donuts to singing and gossips galore,
+With Bu in hand, who could ask for more?
+
+You’re the queen of the puns, with jokes that delight,
+We giggle and snort, it’s pure joy in flight.
+We leap into mischief, we twirl through the day,
+In the world of my heart, you’re the sun’s golden ray.
+
+So here’s to our friendship, the laughter, the fun,
+With you as my sidekick, life’s never undone.
+Let’s make more memories, let’s live without care,
+My best friend forever, we’re quite the pair!
+
+Happiest Happy 21st Birthday My Wan, the strongest Ik. Thankyou for always being who you are to me, cheers to more birthdays to come. Love and appreciate you always!❤️
+
+Love,
+Hassan</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1722,6 +1883,7 @@ changing life. Happy 21st birthday sibla'c !
 
           <button class="album-cover" type="button" aria-label="Open Friends and Close Ones photo album">
             <span class="album-title">Memory Lane</span>
+            <span class="cover-hint">Tap to Open</span>
           </button>
 
           <div class="album-controls" aria-hidden="true">
@@ -1798,7 +1960,7 @@ changing life. Happy 21st birthday sibla'c !
 
     function createConfetti() {
       const colors = ['#22c55e', '#fbbf24', '#fb7185', '#86efac', '#ffffff', '#60a5fa'];
-      for (let i = 0; i < 80; i++) {
+      for (let i = 0; i < 48; i++) {
         const conf = document.createElement('div');
         conf.className = 'confetti';
         conf.style.left = Math.random() * 100 + 'vw';
@@ -1818,32 +1980,40 @@ changing life. Happy 21st birthday sibla'c !
       overlay.classList.add('opening');
 
       // Launch balloons
-      for (let i = 0; i < 18; i++) {
-        setTimeout(() => createBalloon(), i * 120);
+      for (let i = 0; i < 12; i++) {
+        setTimeout(() => createBalloon(), i * 160);
       }
 
       // Confetti
       createConfetti();
 
+      const lastBirthdayLine = bigBirthday.querySelector('.birthday-writing-line:last-child');
+      const showPage = () => {
+        overlay.classList.add('hidden');
+        mainContent.classList.add('visible');
+        document.getElementById('music-player').classList.add('visible');
+        tryPlayMusic();
+      };
+
+      const onBirthdayFaded = (event) => {
+        if (event.target !== bigBirthday || event.propertyName !== 'opacity') return;
+        bigBirthday.removeEventListener('transitionend', onBirthdayFaded);
+        showPage();
+      };
+
+      const onBirthdayWritten = (event) => {
+        if (event.animationName !== 'writeBirthday' || event.currentTarget !== lastBirthdayLine) return;
+        lastBirthdayLine.removeEventListener('animationend', onBirthdayWritten);
+        bigBirthday.addEventListener('transitionend', onBirthdayFaded);
+        bigBirthday.classList.add('fade-out');
+      };
+
+      lastBirthdayLine.addEventListener('animationend', onBirthdayWritten);
+
       // Show big birthday text
       setTimeout(() => {
         bigBirthday.classList.add('show');
       }, 400);
-
-      // Hide overlay and show main content
-      setTimeout(() => {
-        overlay.classList.add('hidden');
-        mainContent.classList.add('visible');
-        // Show music player and try to start music
-        document.getElementById('music-player').classList.add('visible');
-        tryPlayMusic();
-      }, 2200);
-
-      // Hide big text after a while
-      setTimeout(() => {
-        bigBirthday.style.transition = 'opacity 1s ease';
-        bigBirthday.style.opacity = '0';
-      }, 5000);
     });
 
     // ========== MUSIC PLAYER ==========
@@ -2086,31 +2256,41 @@ changing life. Happy 21st birthday sibla'c !
       let currentPage = -1;
       let isTurning = false;
       let turnTimeout;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      function renderPhoto(target, index) {
+      function renderPhoto(index) {
         const mat = document.createElement('span');
         mat.className = 'album-photo-mat';
         const photo = photos[index];
 
-        if (photo) {
-          const image = document.createElement('img');
-          image.src = photo.src;
-          image.alt = photo.alt;
-          image.loading = 'eager';
-          image.decoding = 'async';
-          mat.appendChild(image);
-        } else {
+        if (!photo) {
           const emptyFrame = document.createElement('span');
           emptyFrame.className = 'album-photo-empty';
           emptyFrame.setAttribute('aria-hidden', 'true');
           mat.appendChild(emptyFrame);
+          return Promise.resolve(mat);
         }
 
-        target.replaceChildren(mat);
+        const image = document.createElement('img');
+        image.src = photo.src;
+        image.alt = photo.alt;
+        image.loading = 'eager';
+        image.decoding = 'async';
+
+        return image.decode().then(() => {
+          mat.appendChild(image);
+          return mat;
+        });
       }
 
       function renderPage(index) {
-        renderPhoto(page, index);
+        renderPhoto(index).then((mat) => {
+          if (currentPage === index && album.classList.contains('is-open')) {
+            page.replaceChildren(mat);
+          }
+        }).catch((error) => {
+          console.error(`Unable to load photo page ${index + 1}.`, error);
+        });
       }
 
       function updateControls() {
@@ -2160,22 +2340,27 @@ changing life. Happy 21st birthday sibla'c !
         updateControls();
       }
 
-      function turnPage(direction) {
+      async function turnPage(direction) {
         if (!album.classList.contains('is-open') || isTurning) return;
         const nextPage = currentPage + direction;
         if (nextPage < 0 || nextPage >= pageCount) return;
 
         isTurning = true;
         updateControls();
-        page.classList.remove('fade-in');
-        page.classList.add('fade-out');
-        turnTimeout = window.setTimeout(() => {
+        try {
+          const nextPhoto = await renderPhoto(nextPage);
+          page.classList.remove('fade-in');
+          page.classList.add('fade-out');
+          await new Promise(resolve => window.setTimeout(resolve, prefersReducedMotion ? 1 : 260));
           currentPage = nextPage;
-          renderPage(currentPage);
+          page.replaceChildren(nextPhoto);
           page.classList.remove('fade-out');
           page.classList.add('fade-in');
-          turnTimeout = window.setTimeout(finishTurn, 450);
-        }, 180);
+          turnTimeout = window.setTimeout(finishTurn, prefersReducedMotion ? 50 : 650);
+        } catch (error) {
+          console.error(`Unable to load photo page ${nextPage + 1}.`, error);
+          finishTurn();
+        }
       }
 
       cover.addEventListener('click', openAlbum);
